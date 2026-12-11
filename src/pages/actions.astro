@@ -1,5 +1,5 @@
 ---
-import DocLayout from '../layouts/Doclayout.astro';
+import SidebarLayout from '../layouts/SidebarLayout.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 
 // --- 4.1.1 Creating Action Servers ---
@@ -512,7 +512,7 @@ void <span class="ph-fn">[client_callback_function]</span>(rclcpp_action::Client
 }`;
 ---
 
-<DocLayout title="Actions" activeSection="actions">
+<SidebarLayout title="Actions" activeSection="actions">
 
   <h1 class="doc-title">Actions</h1>
   <p class="doc-subtitle">Chapter 6</p>
@@ -642,4 +642,4 @@ void <span class="ph-fn">[client_callback_function]</span>(rclcpp_action::Client
   <h4 class="subsection-heading">6.2.4.2 C++</h4>
   <CodeBlock code={cppResponseCode} lang="cpp" customHtml={cppResponseCustom} />
 
-</DocLayout>
+</SidebarLayout>

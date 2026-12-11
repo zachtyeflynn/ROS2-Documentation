@@ -1,5 +1,5 @@
 ---
-import DocLayout from '../layouts/Doclayout.astro';
+import SidebarLayout from '../layouts/SidebarLayout.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 
 // Key:
@@ -227,7 +227,7 @@ const bagPlayCode = `ros2 bag play [recording_name]`;
 const bagPlayCustom = `ros2 bag play <span class="ph-generic">[recording_name]</span>`;
 ---
 
-<DocLayout title="Topics, Publishers &amp; Subscribers" activeSection="topics">
+<SidebarLayout title="Topics, Publishers &amp; Subscribers" activeSection="topics">
 
   <h1 class="doc-title">Topics, Publishers &amp; Subscribers</h1>
   <p class="doc-subtitle">Chapter 4</p>
@@ -388,4 +388,4 @@ const bagPlayCustom = `ros2 bag play <span class="ph-generic">[recording_name]</
   <p>Start RQt Plot using:</p>
   <CodeBlock code="ros2 run rqt_plot rqt_plot" lang="bash" />
 
-</DocLayout>
+</SidebarLayout>

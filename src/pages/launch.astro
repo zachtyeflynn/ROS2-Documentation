@@ -1,5 +1,5 @@
 ---
-import DocLayout from '../layouts/Doclayout.astro';
+import SidebarLayout from '../layouts/SidebarLayout.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 
 // Key:
@@ -431,7 +431,7 @@ const runArgsCode = `ros2 launch [package_name] [file_name].launch.[extension_ty
 const runArgsCustom = `ros2 launch <span class="ph-generic">[package_name]</span> <span class="ph-file">[file_name]</span>.launch.<span class="ph-generic">[extension_type]</span> <span class="ph-generic">[arg]</span>:=<span class="ph-generic">[value]</span> <span class="ph-generic">[...]</span>`;
 ---
 
-<DocLayout title="Launch Files" activeSection="launch">
+<SidebarLayout title="Launch Files" activeSection="launch">
 
   <h1 class="doc-title" id="launch">ROS 2 Launch Files</h1>
   <p class="doc-subtitle">Chapter 9</p>
@@ -561,4 +561,4 @@ const runArgsCustom = `ros2 launch <span class="ph-generic">[package_name]</span
   <CodeBlock code={runArgsCode} lang="bash" customHtml={runArgsCustom} showLegend={true} />
   <p>You may include as many arguments as you wish to pass, as long as they are separated by spaces.</p>
 
-</DocLayout>
+</SidebarLayout>

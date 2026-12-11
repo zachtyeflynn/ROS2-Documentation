@@ -1,5 +1,5 @@
 ---
-import DocLayout from '../layouts/Doclayout.astro';
+import SidebarLayout from '../layouts/SidebarLayout.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 
 // Key:
@@ -142,7 +142,7 @@ const paramSetCode = `ros2 param set [node_name] [parameter_name] [value]`;
 const paramSetCustom = `ros2 param set <span class="ph-generic">[node_name]</span> <span class="ph-generic">[parameter_name]</span> <span class="ph-generic">[value]</span>`;
 ---
 
-<DocLayout title="Parameters" activeSection="parameters">
+<SidebarLayout title="Parameters" activeSection="parameters">
 
   <h1 class="doc-title" id="parameters">ROS 2 Parameters</h1>
   <p class="doc-subtitle">Chapter 8</p>
@@ -266,7 +266,7 @@ const paramSetCustom = `ros2 param set <span class="ph-generic">[node_name]</spa
 
   <p>This does not change the default parameter value, just the current runtime value.</p>
 
-</DocLayout>
+</SidebarLayout>
 
 <style>
   /* Translated from LaTeX tabularray constraints:

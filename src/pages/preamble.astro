@@ -1,5 +1,5 @@
 ---
-import DocLayout from '../layouts/Doclayout.astro';
+import SidebarLayout from '../layouts/SidebarLayout.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 
 // Key:
@@ -37,26 +37,26 @@ const documentationLinks = [
   { name: "ROS 2 Lyrical Luth", url: "https://docs.ros.org/en/lyrical/index.html" },
   { name: "C++ ROS Client Library (rclcpp)", url: "https://docs.ros.org/en/lyrical/p/rclcpp/generated/index.html" },
   { name: "Python ROS Client Library (rclpy)", url: "https://docs.ros.org/en/lyrical/p/rclpy/" },
+  { name: "Gazebo Jetty", url: "https://gazebosim.org/docs/latest/getstarted/" },
+  { name: "ros_2_control", url: "https://control.ros.org/lyrical/index.html" },
+  { name: "MoveIt 2", url: "https://moveit.picknik.ai/main/index.html" },
+  { name: "RViz2", url: "https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-Main.html" },
+  { name: "Nav2", url: "https://docs.nav2.org/lyrical/"},
   { name: "Eigen3", url: "https://libeigen.gitlab.io/eigen/docs-3.4/" },
   { name: "Pinocchio", url: "https://docs.ros.org/en/lyrical/p/pinocchio/" },
-  { name: "MoveIt 2", url: "https://moveit.picknik.ai/main/index.html" },
-  { name: "Gazebo", url: "https://gazebosim.org/docs/latest/getstarted/" },
-  { name: "ros_2_control", url: "https://control.ros.org/rolling/index.html" },
-  { name: "RViz2", url: "https://docs.ros.org/en/jazzy/Visualization/Rviz.html" },
-  { name: "Colcon / Build Tools", url: "https://docs.ros.org/en/jazzy/Tutorials/Colcon-Tutorial.html" },
+  { name: "PREEMPT_RT Kernel", url: "https://docs.kernel.org/core-api/real-time/"}
 ];
 ---
 
-<DocLayout title="Preamble" activeSection="preamble">
+<SidebarLayout title="Preamble" activeSection="preamble">
 
   <h1 class="doc-title">Preamble</h1>
   <p class="doc-subtitle">Chapter 1</p>
 
   <h2 class="subsection-heading">ROS 2 Version</h2>
-  <p>This guide is intended for Lyrical Luth on Ubuntu 26.04. ROS 2 Lyrical now officially supports Windows 11, though Ubuntu 26.04 remains better suited for hardware integration and soft real time requirements, especially when using the PREEMPT_RT kernel.</p>
+  <p>This guide is intended for ROS 2 Lyrical Luth on Ubuntu 26.04. As of December 2026, Lyrical Luth is the most recent long-term support (LTS) distribution of ROS 2, with end-of-life (EOL) expected in 2031. For more on ROS 2 distributions, please refer <a href="https://docs.ros.org/en/lyrical/Releases.html" target="_blank" rel="noopener noreferrer">here</a>.</p>
   
-  <p>As of December 2026, Lyrical Luth is the most recent long-term support (LTS) distribution of ROS 2, with end-of-life (EOL) expected in 2031.</p>
-  <p>For more on ROS 2 distributions, please refer <a href="https://docs.ros.org/en/lyrical/Releases.html" target="_blank" rel="noopener noreferrer">here</a>.</p>
+  <p>ROS 2 Lyrical now officially supports Windows 11, though Ubuntu 26.04 remains better suited for hardware integration and soft real time requirements, especially when using the PREEMPT_RT kernel. This guide is intended for both Ubuntu 26.04 and Windows 11.</p>
 
   <h2 class="subsection-heading">Keyword Placeholders Notation</h2>
   <p>This documentation uses a highlighting system for placeholder keywords within its codeblocks. These placeholders are intended to be replaced by the user when copying over to their code base. The highlighting is intended to provide clarity over what data types these placeholders are.</p>
@@ -89,7 +89,7 @@ const documentationLinks = [
   <p>Code and other elements of this guide was adapted from the course COMP 514: Applied Robotics at McGill University by Professor Hsiu-Chin Lin and the Udemy course series on ROS 2 by Edouard Renard.</p>
   <p>Title cover image by Jeff Robertson - Associated Press.</p>
 
-</DocLayout>
+</SidebarLayout>
 
 <style>
   /* Translated from LaTeX tabularray constraints:

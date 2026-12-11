@@ -11,13 +11,17 @@ interface Props {
 
 const { code, lang = 'text', customHtml, showLegend = false, defaultTab = 'lang' } = Astro.props;
 
+const shikiLang = lang.toLowerCase() === 'commandprompt'
+  ? 'cmd'
+  : lang;
+
 const lightHtml = (await codeToHtml(code, {
-  lang,
+  lang: shikiLang,
   theme: 'github-light',
 })).replace(/(<pre[^>]*) style="[^"]*"([^>]*>)/g, '$1$2');
 
 const darkHtml = (await codeToHtml(code, {
-  lang,
+  lang: shikiLang,
   theme: 'catppuccin-mocha',
 })).replace(/(<pre[^>]*) style="[^"]*"([^>]*>)/g, '$1$2');
 

@@ -1,15 +1,19 @@
----
-import '../styles/global.css';
-
-interface Props {
-  title?: string;
-  activeSection?: string;
-}
-const { title = 'ROS 2 Documentation', activeSection = '' } = Astro.props;
-
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const nav = [
+export interface NavLink {
+  label: string;
+  href: string;
+  children?: NavLink[];
+}
+
+export interface NavSection {
+  section: string;
+  id: string;
+  href: string;
+  links: NavLink[];
+}
+
+export const navigation: NavSection[] = [
   {
     section: '1. Preamble',
     id: 'preamble',
@@ -21,7 +25,7 @@ const nav = [
     id: 'setup',
     href: `${base}/setup`,
     links: [
-      { href: `${base}/setup#installation`,       label: '2.1 Installation' },
+      { href: `${base}/setup#installation`,       label: '2.1 ROS 2 Installation' },
       { href: `${base}/setup#setup-environment`,  label: '2.2 Setup Development Environment' },
       { href: `${base}/setup#updating-packages`,  label: '2.3 Updating ROS 2 Packages' },
     ]
@@ -126,66 +130,3 @@ const nav = [
     ]
   }
 ];
----
-
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title}</title>
-  <script is:inline>
-    const saved = localStorage.getItem('theme');
-    if (saved) document.documentElement.dataset.theme = saved;
-    else if (window.matchMedia('(prefers-color-scheme: dark)').matches)
-      document.documentElement.dataset.theme = 'dark';
-  </script>
-</head>
-<body>
-  <nav class="sidebar" aria-label="Documentation Navigation">
-    <div class="sidebar-logo">
-      <a href={base || '/'} class="sidebar-home-link" aria-label="Back To Home">
-        <span class="sidebar-home-arrow">←</span>
-        <div>
-          <h1>ROS 2 Documentation</h1>
-          <p>Zachary Flynn, 2026</p>
-        </div>
-      </a>
-    </div>
-
-    {nav.map(group => (
-      <div class="sidebar-section">
-        <a href={group.href} class={`sidebar-section-title-link ${activeSection === group.id ? 'active' : ''}`}>
-          {group.section}
-        </a>
-        {group.links.map(link => (
-          <a href={link.href} class="sidebar-link">{link.label}</a>
-        ))}
-      </div>
-    ))}
-
-    <div class="sidebar-footer">
-      <button id="theme-toggle" aria-label="Toggle light/dark mode">
-        <span class="icon-light">☀ Light</span>
-        <span class="icon-dark">☾ Dark</span>
-      </button>
-    </div>
-  </nav>
-
-  <main>
-    <div class="content-body">
-      <slot />
-    </div>
-  </main>
-
-  <script>
-    const toggle = document.getElementById('theme-toggle');
-    toggle?.addEventListener('click', () => {
-      const html = document.documentElement;
-      const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
-      html.dataset.theme = next;
-      localStorage.setItem('theme', next);
-    });
-  </script>
-</body>
-</html>

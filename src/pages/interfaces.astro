@@ -1,5 +1,5 @@
 ---
-import DocLayout from '../layouts/Doclayout.astro';
+import SidebarLayout from '../layouts/SidebarLayout.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 
 // Key:
@@ -275,7 +275,7 @@ const ros2InterfacePackageCode = `ros2 interface package [package_name]`;
 const ros2InterfacePackageCustom = `ros2 interface package <span class="ph-generic">[package_name]</span>`;
 ---
 
-<DocLayout title="Interface & Action Types" activeSection="interfaces">
+<SidebarLayout title="Interface & Action Types" activeSection="interfaces">
 
   <h1 class="doc-title" id="custom-interfaces">Interface &amp; Action Types</h1>
   <p class="doc-subtitle">Chapter 7</p>
@@ -614,7 +614,7 @@ const ros2InterfacePackageCustom = `ros2 interface package <span class="ph-gener
   <h3 class="subsection-heading">7.9.3 List Interfaces Within a Package</h3>
   <CodeBlock code={ros2InterfacePackageCode} lang="bash" customHtml={ros2InterfacePackageCustom} showLegend={true} />
 
-</DocLayout>
+</SidebarLayout>
 
 <style>
   /* Translated from LaTeX tabularray constraints:

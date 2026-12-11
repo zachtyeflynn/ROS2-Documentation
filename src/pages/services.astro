@@ -1,5 +1,5 @@
 ---
-import DocLayout from '../layouts/Doclayout.astro';
+import SidebarLayout from '../layouts/SidebarLayout.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 
 // Key:
@@ -299,7 +299,7 @@ const runRemapDualCode = `ros2 run [package_name] /[executable_node_name] --ros-
 const runRemapDualCustom = `ros2 run <span class="ph-generic">[package_name]</span> /<span class="ph-exec">[executable_node_name]</span> --ros-args -r __node:=<span class="ph-generic">[instance_name]</span> -r <span class="ph-generic">[original_service_name]</span>:=<span class="ph-generic">[new_service_name]</span>`;
 ---
 
-<DocLayout title="Services, Servers &amp; Clients" activeSection="services">
+<SidebarLayout title="Services, Servers &amp; Clients" activeSection="services">
 
   <h1 class="doc-title">Services, Servers &amp; Clients</h1>
   <p class="doc-subtitle">Chapter 5</p>
@@ -431,4 +431,4 @@ const runRemapDualCustom = `ros2 run <span class="ph-generic">[package_name]</sp
   <p><code class="param-name ph-generic-inline">[instance_name]</code>: specific name of the node instance you want to remap to. It will show up under this name when introspecting nodes.</p>
 
   <p>This applies to both servers and clients. <code class="param-name ph-generic-inline">[original_topic_name]</code> must match that in the original node script.</p>
-</DocLayout>
+</SidebarLayout>
