@@ -34,18 +34,16 @@ const xmlPlaceholderCustom =
 <span class="ph-type">[type]</span>`;
 
 const documentationLinks = [
-  { name: "ROS 2 Jazzy Jalisco", url: "https://docs.ros.org/en/jazzy/index.html" },
-  { name: "C++ ROS Client Library (rclcpp)", url: "https://docs.ros.org/en/jazzy/p/rclcpp/generated/index.html" },
-  { name: "Python ROS Client Library (rclpy)", url: "https://docs.ros.org/en/iron/p/rclpy/" },
+  { name: "ROS 2 Lyrical Luth", url: "https://docs.ros.org/en/lyrical/index.html" },
+  { name: "C++ ROS Client Library (rclcpp)", url: "https://docs.ros.org/en/lyrical/p/rclcpp/generated/index.html" },
+  { name: "Python ROS Client Library (rclpy)", url: "https://docs.ros.org/en/lyrical/p/rclpy/" },
   { name: "Eigen3", url: "https://libeigen.gitlab.io/eigen/docs-3.4/" },
-  { name: "Pinocchio", url: "https://docs.ros.org/en/humble/p/pinocchio/" },
+  { name: "Pinocchio", url: "https://docs.ros.org/en/lyrical/p/pinocchio/" },
   { name: "MoveIt 2", url: "https://moveit.picknik.ai/main/index.html" },
   { name: "Gazebo", url: "https://gazebosim.org/docs/latest/getstarted/" },
   { name: "ros_2_control", url: "https://control.ros.org/rolling/index.html" },
   { name: "RViz2", url: "https://docs.ros.org/en/jazzy/Visualization/Rviz.html" },
   { name: "Colcon / Build Tools", url: "https://docs.ros.org/en/jazzy/Tutorials/Colcon-Tutorial.html" },
-  { name: "Drake", url: "https://drake.mit.edu/" },
-  { name: "MuJoCo", url: "https://mujoco.readthedocs.io/en/stable/overview.html" }
 ];
 ---
 
@@ -55,8 +53,10 @@ const documentationLinks = [
   <p class="doc-subtitle">Chapter 1</p>
 
   <h2 class="subsection-heading">ROS 2 Version</h2>
-  <p>This guide was created for ROS 2 Jazzy Jalisco on Ubuntu 24.04. As of May 2026, Jazzy Jalisco is no longer the most up to date long term support (LTS) version of ROS 2, succeeded by Lyrical Luth. LTS of Jazzy Jalisco will continue until May 2029. For now, Jazzy remains one of the most commonly and stable LTS version of ROS 2. This guide will eventually be updated for Lyrical once adoption is widespread.</p>
-  <p>For more on ROS 2 distributions, please refer <a href="https://docs.ros.org/en/jazzy/Releases.html" target="_blank" rel="noopener noreferrer">here</a>.</p>
+  <p>This guide is intended for Lyrical Luth on Ubuntu 26.04. ROS 2 Lyrical now officially supports Windows 11, though Ubuntu 26.04 remains better suited for hardware integration and soft real time requirements, especially when using the PREEMPT_RT kernel.</p>
+  
+  <p>As of December 2026, Lyrical Luth is the most recent long-term support (LTS) distribution of ROS 2, with end-of-life (EOL) expected in 2031.</p>
+  <p>For more on ROS 2 distributions, please refer <a href="https://docs.ros.org/en/lyrical/Releases.html" target="_blank" rel="noopener noreferrer">here</a>.</p>
 
   <h2 class="subsection-heading">Keyword Placeholders Notation</h2>
   <p>This documentation uses a highlighting system for placeholder keywords within its codeblocks. These placeholders are intended to be replaced by the user when copying over to their code base. The highlighting is intended to provide clarity over what data types these placeholders are.</p>
@@ -86,7 +86,7 @@ const documentationLinks = [
   </div>
 
   <h2 class="subsection-heading">Acknowledgments</h2>
-  <p>Some of the code and other elements of this guide was adapted from the course COMP 514: Applied Robotics at McGill University by Professor Hsiu-Chin Lin and the Udemy course ROS 2 for Beginners by Edouard Renard.</p>
+  <p>Code and other elements of this guide was adapted from the course COMP 514: Applied Robotics at McGill University by Professor Hsiu-Chin Lin and the Udemy course series on ROS 2 by Edouard Renard.</p>
   <p>Title cover image by Jeff Robertson - Associated Press.</p>
 
 </DocLayout>

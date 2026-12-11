@@ -21,10 +21,10 @@ const verifyEigenCode = `whereis eigen3`;
 
 const installEigenCode = `sudo apt-get install libeigen3-dev`;
 
-const installPinocchioCode = `sudo apt install ros-jazzy-pinocchio`;
+const installPinocchioCode = `sudo apt install ros-lyrical-pinocchio`;
 
 // ── 2.2 Setup Development Environment ───────────────────────────────────────
-const sourceRosCode = `source /opt/ros/jazzy/setup.bash`;
+const sourceRosCode = `source /opt/ros/lyrical/setup.bash`;
 
 const cdHomeCode = `cd ~`;
 
@@ -32,7 +32,7 @@ const openBashrcCode = `gedit .bashrc`;
 
 const installGeditCode = `sudo apt install gedit`;
 
-const appendBashrcCode = `source /opt/ros/jazzy/setup.bash`;
+const appendBashrcCode = `source /opt/ros/lyrical/setup.bash`;
 
 const makeWorkspaceCode = `mkdir [workspace_name]`;
 const makeWorkspaceCustom = `mkdir <span class="ph-generic">[workspace_name]</span>`;
@@ -90,7 +90,7 @@ sudo apt dist-upgrade`;
     2.1 Installation
   </h2>
 
-  <p>Follow the Jazzy installation guide provided by the developers of ROS 2 <a href="https://docs.ros.org/en/jazzy/Installation.html" target="_blank" rel="noopener noreferrer">here</a>. Once you finish, you can verify the version you have installed by using the command:</p>
+  <p>Follow the Lyrical installation guide provided by the developers of ROS 2 for Ubuntu 26.04 <a href="https://docs.ros.org/en/lyrical/Get-Started/Installation.html" target="_blank" rel="noopener noreferrer">here</a>. <a href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Alternatives/Ubuntu-Development-Setup.html" target="_blank" rel="noopener noreferrer">Installing from source</a> allows for the greatest control over your environment. Once you finish, you can verify the version you have installed by using the command:</p>
 
   <CodeBlock code={verifyRosCode} lang="bash" />
 
@@ -101,7 +101,7 @@ sudo apt dist-upgrade`;
 
   <h3 class="subsection-heading">2.1.2 Installing Eigen3 (C++)</h3>
   <p>Eigen3 is a high-performance C++ library for scientific computation. <strong>Using Eigen3 is optional but highly recommended within your robotic software.</strong></p>
-  <p>Eigen3 should already come with ROS 2 Jazzy. You can verify that is the case through:</p>
+  <p>Eigen3 should already come with ROS 2 Lyrical. You can verify that is the case through:</p>
 
   <CodeBlock code={verifyEigenCode} lang="bash" />
 
@@ -114,14 +114,14 @@ sudo apt dist-upgrade`;
 
   <CodeBlock code={installPinocchioCode} lang="bash" />
 
-  <p>This will install the C++ library as well as the Python bindings for ROS 2 Jazzy.</p>
+  <p>This will install the C++ library as well as the Python bindings for ROS 2 Lyrical.</p>
 
   <h2 class="section-heading" id="setup-environment">
     2.2 Setup Development Environment
   </h2>
 
   <h3 class="subsection-heading">2.2.1 Sourcing Terminals</h3>
-  <p>Every terminal you open must source the setup.bash file located at /opt/ros/jazzy. <strong>If you don't do this, the terminal will not be able to recognize ROS commands.</strong></p>
+  <p>Every terminal you open must source the setup.bash file located at /opt/ros/lyrical. <strong>If you don't do this, the terminal will not be able to recognize ROS commands.</strong></p>
   <p>When opening a new terminal, source it by running:</p>
 
   <CodeBlock code={sourceRosCode} lang="bash" />
