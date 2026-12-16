@@ -50,7 +50,11 @@ target_link_libraries(your_executable
 )`;
 
 // ── 2.2 Setup Development Environment ───────────────────────────────────────
-const sourceRosCode = `source /opt/ros/lyrical/setup.bash`;
+const sourceRosCodeUbuntu = `source /opt/ros/lyrical/setup.bash`;
+const sourceRosCodeWindowsCMD = `cd /d C:\\dev && pixi shell
+call C:\\dev\\lyrical\\install\\setup.bat`;
+const sourceRosCodeWindowsPowershell = `cd C:\\dev; pixi shell
+& "C:\\dev\\lyrical\\install\\setup.ps1"`;
 
 const cdHomeCode = `cd ~`;
 
@@ -58,7 +62,39 @@ const openBashrcCode = `gedit .bashrc`;
 
 const installGeditCode = `sudo apt install gedit`;
 
-const appendBashrcCode = `source /opt/ros/lyrical/setup.bash`;
+const appendBashrcCodeUbuntu = `source /opt/ros/lyrical/setup.bash`;
+const appendBashrcCodeWindowsCmd = `reg add "HKCU\Software\Microsoft\Command Processor" /v AutoRun /t REG_SZ /d "call C:\\dev\\lyrical\\install\\setup.bat" /f`;
+const appendBashrcCodeWindowsPowerShell1 = `if (!(Test-Path $PROFILE)) {
+    New-Item -ItemType File -Path $PROFILE -Force
+}
+
+notepad $PROFILE`;
+
+const appendBashrcCodeWindowsPowerShell2 = String.raw`$originalLocation = Get-Location
+Set-Location "C:\dev"
+
+(& pixi shell-hook --shell powershell) | Out-String | Invoke-Expression
+
+Set-Location $originalLocation
+
+$ros2Setup = "C:\dev\lyrical\install\setup.bat"
+
+if (Test-Path $ros2Setup) {
+    $ros2Environment = & $env:ComSpec /d /c ('call "' + $ros2Setup + '" >nul && set')
+
+    foreach ($line in $ros2Environment) {
+        if ($line -match '^([^=]+)=(.*)$') {
+            [Environment]::SetEnvironmentVariable(
+                $matches[1],
+                $matches[2],
+                "Process"
+            )
+        }
+    }
+}`;
+
+
+const checkROS2Help = `ros2 --help`;
 
 const makeWorkspaceCode = `mkdir [workspace_name]`;
 const makeWorkspaceCustom = `mkdir <span class="ph-generic">[workspace_name]</span>`;
@@ -74,16 +110,42 @@ const buildWorkspaceCode =
 `cd ..
 colcon build`;
 
-const linkSingleCode = `ln -s [source_directory] [target_directory]`;
-const linkSingleCustom = `ln -s <span class="ph-dir">[source_directory]</span> <span class="ph-dir">[target_directory]</span>`;
+const linkSingleCodeUbuntu = `ln -s [source_directory] [target_directory]`;
+const linkSingleCodeUbuntuCustom = `ln -s <span class="ph-dir">[source_directory]</span> <span class="ph-dir">[target_directory]</span>`;
+const linkSingleCodeWindowsCMD = `mklink /D "[target_directory]" "[source_directory]"`;
+const linkSingleCodeWindowsCMDCustom = `mklink /D "<span class="ph-dir">[target_directory]</span>" "<span class="ph-dir">[source_directory]</span>"`;
+const linkSingleCodeWindowsPowerShell = `cmd /c mklink /D "[target_directory]" "[source_directory]"`;
+const linkSingleCodeWindowsPowerShellCustom = `cmd /c mklink /D "<span class="ph-dir">[target_directory]</span>" "<span class="ph-dir">[source_directory]</span>"`;
 
-const linkAllCode = `ln -s [source_directory]/* [target_directory]`;
-const linkAllCustom = `ln -s <span class="ph-dir">[source_directory]</span>/* <span class="ph-dir">[target_directory]</span>`;
+const linkAllCodeUbuntu = `ln -s [source_directory]/* [target_directory]`;
+const linkAllUbuntuCustom = `ln -s <span class="ph-dir">[source_directory]</span>/* <span class="ph-dir">[target_directory]</span>`;
+const linkAllCodeWindowsPowerShell = `Get-ChildItem "[source_directory]" | ForEach-Object {
+    New-Item -ItemType SymbolicLink -Path "[target_directory]\$($_.Name)" -Target $_.FullName
+}`;
+const linkAllWindowsPowerShellCustom = `Get-ChildItem "<span class="ph-dir">[source_directory]</span>" | ForEach-Object {
+    New-Item -ItemType SymbolicLink -Path "<span class="ph-dir">[target_directory]</span>\$($_.Name)" -Target $_.FullName
+}`;
 
-const linkDirsCode = `ln -s [source_directory]/*/ [target_directory]`;
-const linkDirsCustom = `ln -s <span class="ph-dir">[source_directory]</span>/*/ <span class="ph-dir">[target_directory]</span>`;
+const linkDirsCodeUbuntu = `ln -s [source_directory]/*/ [target_directory]`;
+const linkDirsCodeUbuntuCustom = `ln -s <span class="ph-dir">[source_directory]</span>/*/ <span class="ph-dir">[target_directory]</span>`;
+const linkDirsCodeWindowsPowerShell = `Get-ChildItem "[source_directory]" -Directory | ForEach-Object {
+    New-Item -ItemType SymbolicLink -Path "[target_directory]\$($_.Name)" -Target $_.FullName
+}`;
+const linkDirsCodeWindowsPowerShellCustom = `Get-ChildItem "<span class="ph-dir">[source_directory]</span>" -Directory | ForEach-Object {
+    New-Item -ItemType SymbolicLink -Path "<span class="ph-dir">[target_directory]</span>\$($_.Name)" -Target $_.FullName
+}`;
 
-const sourceLocalWorkspaceCode = `source /install/setup.bash`;
+const sourceLocalWorkspaceCodeUbuntu = `source /install/setup.bash`;
+const sourceAbsoluteWorkspaceCodeUbuntu = `source ~/[directory_to_workspace]/[workspace_name]/install/setup.bash`;
+const sourceAbsoluteWorkspaceCodeUbuntuCustom = `source ~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span>/install/setup.bash`;
+
+const sourceLocalWorkspaceCodeWindowsCMD = `call \\install\\local_setup.bat`;
+const sourceAbsoluteWorkspaceCodeWindowsCMD = `call C:\\[directory_to_workspace]\\[workspace_name]\\install\\local_setup.bat`;
+const sourceAbsoluteWorkspaceCodeWindowsCMDCustom = `call C:\\<span class="ph-dir">[directory_to_workspace]</span>\\<span class="ph-generic">[workspace_name]</span>\\install\\local_setup.bat`;
+
+const sourceLocalWorkspaceCodeWindowsPowerShell = `.\\install\\local_setup.ps1`;
+const sourceAbsoluteWorkspaceCodeWindowsPowerShell = `& "C:\\[directory_to_workspace]\\[workspace_name]\\install\\local_setup.ps1"`;
+const sourceAbsoluteWorkspaceCodeWindowsPowerShellCustom = `& "C:\\<span class="ph-dir">[directory_to_workspace]</span>\\<span class="ph-generic">[workspace_name]</span>\\install\\local_setup.ps1"`;
 
 const openBashrcPackagesCode =
 `cd ~
@@ -92,24 +154,21 @@ gedit .bashrc`;
 const appendBashrcPackagesCode = `source ~/[directory_to_workspace]/[workspace_name]/install/setup.bash`;
 const appendBashrcPackagesCustom = `source ~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span>/install/setup.bash`;
 
-const openVscodeCode =
-`cd ~/[directory_to_workspace]/[workspace_name]
-code .`;
-const openVscodeCustom =
-`cd ~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span>
-code .`;
-
 // ── 2.3 Updating ROS 2 Packages ──────────────────────────────────────────────
-const updatePackagesCode =
+const updatePackagesCodeUbuntu =
 `sudo rosdep init
 rosdep update
 sudo apt update
 sudo apt dist-upgrade`;
+
+const updatePackagesCodeWindows = `cd C:\\dev
+pixi update
+pixi install`;
 ---
 
-<SidebarLayout title="ROS 2 Installation &amp; Setup" activeSection="setup">
+<SidebarLayout title="ROS 2 Setup" activeSection="setup">
 
-  <h1 class="doc-title">ROS 2 Installation &amp; Setup</h1>
+  <h1 class="doc-title">ROS 2 Installation and Setup</h1>
   <p class="doc-subtitle">Chapter 2</p>
 
   <h2 class="section-heading" id="ROS 2 Installation">
@@ -308,17 +367,39 @@ target_link_libraries(your_executable
 </p>
 
   <h2 class="section-heading" id="setup-environment">
-    2.3 Setup Development Environment
+    2.3 ROS 2 Development Environment
   </h2>
 
-  <h3 class="subsection-heading">2.3.1 Sourcing Terminals</h3>
-  <p>Every terminal you open must source the setup.bash file located at /opt/ros/lyrical. <strong>If you don't do this, the terminal will not be able to recognize ROS commands.</strong></p>
-  <p>When opening a new terminal, source it by running:</p>
+  <h3 class="subsection-heading">2.3.1 Sourcing Installation</h3>
 
-  <CodeBlock code={sourceRosCode} lang="bash" />
+  <p>Every terminal/command prompt you open must source the ROS 2 installation. <strong>If you don't do this, the terminal will not be able to recognize ROS commands.</strong></p>
+  
+  <h4 class="subsection-heading">2.3.1.1 Ubuntu 26.04</h4>
 
-  <h4 class="subsection-heading">2.3.1.1 Shortcut to Sourcing Terminals</h4>
-  <p>Sourcing every time you open a new terminal is tedious. You can avoid this by modifying the .bashrc file that is located in your home directory. If you are not in your home directory, use:</p>
+  <p>The setup.bash file is located at <code>/opt/ros/lyrical</code>. When opening a new terminal, source it by running:</p>
+
+  <CodeBlock code={sourceRosCodeUbuntu} lang="bash"/>
+
+  <h4 class="subsection-heading">2.3.1.2 Windows 11</h4>
+
+  <p> On Windows 11, you need to both source your ROS 2 installation and activate your Pixi environment to build packages. The setup.bash file is located at <code>C:\dev\lyrical\install\setup.bat</code>. When opening a new command prompt, source it by running:</p>
+
+  <CodeBlock code={sourceRosCodeWindowsCMD} lang="cmd" />
+
+  <p> Alternatively, you can also use the terminal/powershell for use ROS 2. You can source your powershell using:</p>
+
+  <CodeBlock code={sourceRosCodeWindowsPowershell} lang="PowerShell" />
+
+  <h3 class="subsection-heading">2.3.2 Automatic Installation Sourcing (Optional)</h3>
+  <p>Sourcing every time you open a new terminal is tedious. We can avoid this by modifing the script which runs every time a new terminal is opened to automatically source our ROS 2 installation for us. <strong> We only need to do this once </strong>. </p>
+
+  <p> Make sure to restart your terminal and check that the following has worked by running: </p>
+
+  <CodeBlock code={checkROS2Help} lang="ROS2" />
+
+  <h4 class="subsection-heading">2.3.2.1 Ubuntu 26.04</h4>
+  
+  <p>You need to modify the .bashrc file that is located in your home directory. If you are not in your home directory, use:</p>
 
   <CodeBlock code={cdHomeCode} lang="bash" />
 
@@ -332,26 +413,36 @@ target_link_libraries(your_executable
 
   <p>At the end of the file, add:</p>
 
-  <CodeBlock code={appendBashrcCode} lang="bash" />
+  <CodeBlock code={appendBashrcCodeUbuntu} lang="bash" />
 
   <p>Save the file and close it (Control-X then enter). bashrc will now run automatrically every time you open a new terminal.</p>
 
-  <h3 class="subsection-heading">2.2.2 Creating Workspaces</h3>
+  <h4 class="subsection-heading">2.3.2.2 Windows 11 (PowerShell)</h4>
+
+  <p> Open PowerShell and run:</p>
+
+  <CodeBlock code={appendBashrcCodeWindowsPowerShell1} lang="PowerShell" />
+
+  <p> A notepad will open. Paste the following and save.</p>
+
+  <CodeBlock code={appendBashrcCodeWindowsPowerShell2} lang="PowerShell" />
+
+  <h3 class="subsection-heading">2.3.3 Creating Workspaces</h3>
   <p>You can create a workspace where you will store relevant packages where ever you like. Its name, <code class="param-name ph-generic-inline">[workspace_name]</code>, can be anything that is convenient.</p>
 
-  <CodeBlock code={makeWorkspaceCode} lang="bash" customHtml={makeWorkspaceCustom} showLegend={true} />
+  <CodeBlock code={makeWorkspaceCode} lang="ROS2" customHtml={makeWorkspaceCustom} showLegend={true} />
 
   <p>Enter the directory and create a /src directory.</p>
 
-  <CodeBlock code={enterWorkspaceCode} lang="bash" customHtml={enterWorkspaceCustom} showLegend={true} />
+  <CodeBlock code={enterWorkspaceCode} lang="ROS2" customHtml={enterWorkspaceCustom} showLegend={true} />
 
   <p>Go back to the workspace directory and run an initial build of the workspace.</p>
 
-  <CodeBlock code={buildWorkspaceCode} lang="bash" />
+  <CodeBlock code={buildWorkspaceCode} lang="ROS2" />
 
   <p><strong>NOTE: you must always be in the workspace directory <strong><code class="path-inline">~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span></code></strong>.</strong></p>
 
-  <h3 class="subsection-heading">2.2.3 Creating Symbolic Links to Source Code</h3>
+  <h3 class="subsection-heading">2.3.4 Creating Symbolic Links to Source Code</h3>
   <p>It is sometimes useful to have a separate directory to store source code to keep it neatly organized (or to store on the cloud, like GitHub), but also have the packages that we need within our workspace. Or, it is also possible that one script is shared between workspaces and packages. We can thus create symbolic links between our separate directory to our workspaces.</p>
 
   <div class="param-list">
@@ -365,49 +456,93 @@ target_link_libraries(your_executable
     </div>
   </div>
 
-  <h4 class="subsection-heading">2.2.3.1 Linking a Single Source Directory</h4>
-  <CodeBlock code={linkSingleCode} lang="bash" customHtml={linkSingleCustom} showLegend={true} />
+  <h4 class="subsection-heading">2.3.4.1 Linking a Single Source Directory</h4>
 
-  <h4 class="subsection-heading">2.2.3.2 Linking All Components Within a Source Directory</h4>
+  <p> On Ubuntu 26.04:</p>
+
+  <CodeBlock code={linkSingleCodeUbuntu} lang="bash" customHtml={linkSingleCodeUbuntuCustom} showLegend={true} />
+
+  <p> On Windows 11 Command Prompt:</p>
+
+  <CodeBlock code={linkSingleCodeWindowsCMD} lang="cmd" customHtml={linkSingleCodeWindowsCMDCustom} showLegend={true} />
+
+  <p> On Windows 11 PowerShell:</p>
+
+  <CodeBlock code={linkSingleCodeWindowsPowerShell} lang="PowerShell" customHtml={linkSingleCodeWindowsPowerShellCustom} showLegend={true} />
+
+  <h4 class="subsection-heading">2.3.4.2 Linking All Components Within a Source Directory</h4>
   <p>This includes all of the directories and files within <code class="param-name ph-dir-inline">[source_directory]</code>.</p>
-  <CodeBlock code={linkAllCode} lang="bash" customHtml={linkAllCustom} showLegend={true} />
 
-  <h4 class="subsection-heading">2.2.3.3 Linking All Directories Within a Source Directory</h4>
+  <p> On Ubuntu 26.04:</p>
+
+  <CodeBlock code={linkAllCodeUbuntu} lang="bash" customHtml={linkAllUbuntuCustom} showLegend={true} />
+
+  <p> On Windows 11 PowerShell:</p>
+
+  <CodeBlock code={linkAllCodeWindowsPowerShell} lang="PowerShell" customHtml={linkAllWindowsPowerShellCustom} showLegend={true} />
+
+  <h4 class="subsection-heading">2.3.4.3 Linking All Directories Within a Source Directory</h4>
+
   <p>This only links the directories found within <code class="param-name ph-dir-inline">[source_directory]</code>.</p>
-  <CodeBlock code={linkDirsCode} lang="bash" customHtml={linkDirsCustom} showLegend={true} />
+  
+  <CodeBlock code={linkDirsCodeUbuntu} lang="bash" customHtml={linkDirsCodeUbuntuCustom} showLegend={true} />
 
-  <h3 class="subsection-heading">2.2.4 Sourcing Installed Packages</h3>
+  <p> On Windows 11 PowerShell:</p>
+
+  <CodeBlock code={linkDirsCodeWindowsPowerShell} lang="PowerShell" customHtml={linkDirsCodeWindowsPowerShellCustom} showLegend={true} />
+
+  <h3 class="subsection-heading">2.3.5 Sourcing Custom Packages</h3>
 <p>
-  Every time you wish to use a package installed within a workspace, you will need to source the <strong><code class="path-inline">setup.bash</code></strong> file located in the 
-  <strong><code class="path-inline">~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span>/install</code></strong> directory.
-</p>
-<p>Every time you open a terminal, you must run the following from your workspace directory:</p>
+  Every time you wish to use a <strong> custom </strong> package installed within a custom workspace, you will need to source that workspace so that your terminal recognizes your custom scripts. Thus, there is a <strong><code class="path-inline">setup.bash</code></strong> file located in the install directory of your workspace (<strong><code class="path-inline">~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span>/install</code></strong>) that you will need to source before running any type of ROS 2 command.</p>
 
-  <CodeBlock code={sourceLocalWorkspaceCode} lang="bash" />
+<p>Every time you open a terminal or build a package, <strong>you must source your custom workspace.</strong></p>
 
-  <p><strong>NOTE: the following is optional</strong>.</p>
-  <p>To avoid this, open the .bashrc file (from your home directory).</p>
+  <h4 class="subsection-heading">2.3.5.1 Ubuntu 26.04</h4>
+  
+  <p> If you are already in your custom workspace (<code class="path-inline">~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span></code>): </p>
 
-  <CodeBlock code={openBashrcPackagesCode} lang="bash" />
+  <CodeBlock code={sourceLocalWorkspaceCodeUbuntu} lang="bash" />
 
-  <p>Add the following line to the end of the script:</p>
+  <p> If you are not in your custom workspace, you can use the absolute directory path:</p>
 
-  <CodeBlock code={appendBashrcPackagesCode} lang="bash" customHtml={appendBashrcPackagesCustom} showLegend={true} />
+  <CodeBlock code={sourceAbsoluteWorkspaceCodeUbuntu} lang="bash" customHtml={sourceAbsoluteWorkspaceCodeUbuntuCustom} showLegend={true} />
 
-  <p>Make sure to include the appropriate global directory of the setup.bash file. If you are unsure about what that is, you can navigate to the setup.bash file and copy its directory.</p>
-  <p><strong>NOTE: when working in different workspaces, you will need to change this bash command to the appropriate workspace. If not, you will be sourcing the wrong workspace.</strong></p>
+  <h4 class="subsection-heading">2.3.5.2 Windows 11 (Command Prompt)</h4>
+  
+  <p> If you are already in your custom workspace (<code class="path-inline">~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span></code>): </p>
 
-  <h3 class="subsection-heading">2.2.5 Opening VSCode in Workspace</h3>
-  <p>Open VSCode in your workspace directory <strong><code class="path-inline">~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span></code></strong>.</p>
+  <CodeBlock code={sourceLocalWorkspaceCodeWindowsCMD} lang="bash" />
 
-  <CodeBlock code={openVscodeCode} lang="bash" customHtml={openVscodeCustom} showLegend={true} />
+  <p> If you are not in your custom workspace, you can use the absolute directory path:</p>
+
+  <CodeBlock code={sourceAbsoluteWorkspaceCodeWindowsCMD} lang="bash" customHtml={sourceAbsoluteWorkspaceCodeWindowsCMDCustom} showLegend={true} />
+
+  <h4 class="subsection-heading">2.3.5.3 Windows 11 (PowerShell)</h4>
+  
+  <p> If you are already in your custom workspace (<code class="path-inline">~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span></code>): </p>
+
+  <CodeBlock code={sourceLocalWorkspaceCodeWindowsPowerShell} lang="bash" />
+
+  <p> If you are not in your custom workspace, you can use the absolute directory path:</p>
+
+  <CodeBlock code={sourceAbsoluteWorkspaceCodeWindowsPowerShell} lang="bash" customHtml={sourceAbsoluteWorkspaceCodeWindowsPowerShellCustom} showLegend={true} />
 
   <h2 class="section-heading" id="updating-packages">
-    2.3 Updating ROS 2 Packages
+    2.3 Updating Base Packages
   </h2>
 
-  <p>You may use the following to check for and install any updates to ROS 2 packages:</p>
+  <p>You should occasionally check for updates on your ROS 2 installation.</p>
 
-  <CodeBlock code={updatePackagesCode} lang="bash" />
+  <h3 class="subsection-heading" id="updating-packages-ubuntu">
+    2.3.1 Ubuntu 26.04
+  </h3>
+
+  <CodeBlock code={updatePackagesCodeUbuntu} lang="bash" />
+
+  <h3 class="subsection-heading" id="updating-packages-windows">
+    2.3.2 Windows 11
+  </h3>
+
+  <CodeBlock code={updatePackagesCodeWindows} lang="PowerShell" />
 
 </SidebarLayout>

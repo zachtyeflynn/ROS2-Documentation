@@ -13,7 +13,11 @@ const { code, lang = 'text', customHtml, showLegend = false, defaultTab = 'lang'
 
 const shikiLang = lang.toLowerCase() === 'commandprompt'
   ? 'cmd'
-  : lang;
+  : lang.toLowerCase() === 'powershell'
+    ? 'powershell'
+    : lang.toLowerCase() === 'ros2'
+      ? 'bash'
+      : lang;
 
 const lightHtml = (await codeToHtml(code, {
   lang: shikiLang,

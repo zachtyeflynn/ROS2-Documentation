@@ -26,8 +26,8 @@ export const navigation: NavSection[] = [
     href: `${base}/setup`,
     links: [
       { href: `${base}/setup#installation`,       label: '2.1 ROS 2 Installation' },
-      { href: `${base}/setup#setup-environment`,  label: '2.2 Setup Development Environment' },
-      { href: `${base}/setup#updating-packages`,  label: '2.3 Updating ROS 2 Packages' },
+      { href: `${base}/setup#setup-environment`,  label: '2.2 ROS 2 Development Environment' },
+      { href: `${base}/setup#updating-packages`,  label: '2.3 Updating Base Packages' },
     ]
   },
   {
