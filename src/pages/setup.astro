@@ -70,28 +70,48 @@ const appendBashrcCodeWindowsPowerShell1 = `if (!(Test-Path $PROFILE)) {
 
 notepad $PROFILE`;
 
-const appendBashrcCodeWindowsPowerShell2 = String.raw`$originalLocation = Get-Location
+const appendBashrcCodeWindowsPowerShell2 = String.raw`
+# Activate the ROS 2 Pixi environment
+$originalLocation = Get-Location
 Set-Location "C:\dev"
 
 (& pixi shell-hook --shell powershell) | Out-String | Invoke-Expression
 
 Set-Location $originalLocation
 
+# Initialize Visual Studio 2022 Developer Environment
+$vsDevCmd = "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\VsDevCmd.bat"
+
+if (Test-Path $vsDevCmd) {
+    $vsCommand = 'call "' + $vsDevCmd + '" -arch=x64 -host_arch=x64 >nul && set'
+    $vsEnvironment = & $env:ComSpec /d /c $vsCommand
+
+    foreach ($line in $vsEnvironment) {
+        if ($line -match '^([^=]+)=(.*)$') {
+            $name = $matches[1]
+            $value = $matches[2]
+            [Environment]::SetEnvironmentVariable($name, $value, "Process")
+        }
+    }
+}
+
+# Initialize ROS 2 environment
 $ros2Setup = "C:\dev\lyrical\install\setup.bat"
 
 if (Test-Path $ros2Setup) {
-    $ros2Environment = & $env:ComSpec /d /c ('call "' + $ros2Setup + '" >nul && set')
+    $ros2Command = 'call "' + $ros2Setup + '" >nul && set'
+    $ros2Environment = & $env:ComSpec /d /c $ros2Command
 
     foreach ($line in $ros2Environment) {
         if ($line -match '^([^=]+)=(.*)$') {
-            [Environment]::SetEnvironmentVariable(
-                $matches[1],
-                $matches[2],
-                "Process"
-            )
+            $name = $matches[1]
+            $value = $matches[2]
+            [Environment]::SetEnvironmentVariable($name, $value, "Process")
         }
     }
-}`;
+}
+`;
+
 
 
 const checkROS2Help = `ros2 --help`;
@@ -511,21 +531,21 @@ target_link_libraries(your_executable
   
   <p> If you are already in your custom workspace (<code class="path-inline">~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span></code>): </p>
 
-  <CodeBlock code={sourceLocalWorkspaceCodeWindowsCMD} lang="bash" />
+  <CodeBlock code={sourceLocalWorkspaceCodeWindowsCMD} lang="cmd" />
 
   <p> If you are not in your custom workspace, you can use the absolute directory path:</p>
 
-  <CodeBlock code={sourceAbsoluteWorkspaceCodeWindowsCMD} lang="bash" customHtml={sourceAbsoluteWorkspaceCodeWindowsCMDCustom} showLegend={true} />
+  <CodeBlock code={sourceAbsoluteWorkspaceCodeWindowsCMD} lang="cmd" customHtml={sourceAbsoluteWorkspaceCodeWindowsCMDCustom} showLegend={true} />
 
   <h4 class="subsection-heading">2.3.5.3 Windows 11 (PowerShell)</h4>
   
   <p> If you are already in your custom workspace (<code class="path-inline">~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span></code>): </p>
 
-  <CodeBlock code={sourceLocalWorkspaceCodeWindowsPowerShell} lang="bash" />
+  <CodeBlock code={sourceLocalWorkspaceCodeWindowsPowerShell} lang="PowerShell" />
 
   <p> If you are not in your custom workspace, you can use the absolute directory path:</p>
 
-  <CodeBlock code={sourceAbsoluteWorkspaceCodeWindowsPowerShell} lang="bash" customHtml={sourceAbsoluteWorkspaceCodeWindowsPowerShellCustom} showLegend={true} />
+  <CodeBlock code={sourceAbsoluteWorkspaceCodeWindowsPowerShell} lang="PowerShell" customHtml={sourceAbsoluteWorkspaceCodeWindowsPowerShellCustom} showLegend={true} />
 
   <h2 class="section-heading" id="updating-packages">
     2.3 Updating Base Packages

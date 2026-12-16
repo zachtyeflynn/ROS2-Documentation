@@ -264,31 +264,31 @@ find_package([package_name])`;
   </h2>
   <p>Make sure to create ROS packages in the <strong><code class="path-inline">/src</code></strong> directory of an appropriate workspace.</p>
 
-  <CodeBlock code={cdSrcCode} lang="bash" customHtml={cdSrcCustom} showLegend={true} />
+  <CodeBlock code={cdSrcCode} lang="ROS2" customHtml={cdSrcCustom} showLegend={true} />
 
   <h3 class="subsection-heading">3.1.1 Python</h3>
-  <CodeBlock code={createPythonPkgCode} lang="bash" customHtml={createPythonPkgCustom} showLegend={true} />
+  <CodeBlock code={createPythonPkgCode} lang="ROS2" customHtml={createPythonPkgCustom} showLegend={true} />
 
   <h3 class="subsection-heading" id="creating-packages-cpp">3.1.2 C++</h3>
-  <CodeBlock code={createCppPkgCode} lang="bash" customHtml={createCppPkgCustom} showLegend={true} />
+  <CodeBlock code={createCppPkgCode} lang="ROS2" customHtml={createCppPkgCustom} showLegend={true} />
 
   <h2 class="section-heading" id="building-packages">
     3.2 Building Packages
   </h2>
   <p><strong>NOTE: always build packages within the base directory of any workspace (never in <strong><code class="path-inline">/src</code></strong>).</strong></p>
 
-  <CodeBlock code={cdWorkspaceCode} lang="bash" customHtml={cdWorkspaceCustom} showLegend={true} />
+  <CodeBlock code={cdWorkspaceCode} lang="ROS2" customHtml={cdWorkspaceCustom} showLegend={true} />
 
   <h3 class="subsection-heading">3.2.1 Build All Packages in Workspace</h3>
-  <CodeBlock code={buildAllCode} lang="bash" />
+  <CodeBlock code={buildAllCode} lang="ROS2" />
 
   <h3 class="subsection-heading">3.2.2 Build Selected Package(s)</h3>
-  <CodeBlock code={buildSelectCode} lang="bash" customHtml={buildSelectCustom} showLegend={true} />
+  <CodeBlock code={buildSelectCode} lang="ROS2" customHtml={buildSelectCustom} showLegend={true} />
   <p>Include as many packages as needed simply by adding a space between all required entries.</p>
 
   <h3 class="subsection-heading">3.2.3 Build Specific Package and its Dependencies</h3>
   <p>Ensure that all of the dependencies needed for all packages are included within your workspace before building.</p>
-  <CodeBlock code={buildUpToCode} lang="bash" customHtml={buildUpToCustom} showLegend={true} />
+  <CodeBlock code={buildUpToCode} lang="ROS2" customHtml={buildUpToCustom} showLegend={true} />
 
   <h2 class="section-heading" id="creating-nodes">
     3.3 Creating Nodes
@@ -367,26 +367,26 @@ find_package([package_name])`;
     </div>
   </div>
 
-  <CodeBlock code={buildSelectCode} lang="bash" customHtml={buildSelectCustom} showLegend={true} />
+  <CodeBlock code={buildSelectCode} lang="ROS2" customHtml={buildSelectCustom} showLegend={true} />
 
   <p><strong>Always source your workspace to access the updates to the packages:</strong></p>
-  <CodeBlock code="source install/setup.bash" lang="bash" />
+  <CodeBlock code="source install/setup.bash" lang="ROS2" />
 
   <p>Run a single node using the following:</p>
-  <CodeBlock code={runStandardRosCode} lang="bash" customHtml={runStandardRosCustom} showLegend={true} />
+  <CodeBlock code={runStandardRosCode} lang="ROS2" customHtml={runStandardRosCustom} showLegend={true} />
 
   <h4 class="subsection-heading">3.4.1.4 Shortcut for Running Python Nodes Without Rebuilding</h4>
   <p>This allows you to edit your Python nodes without having to build its package every time.</p>
   <p>The executable will be located in the <strong><code class="path-inline">/src</code></strong> directory of your workspace, and not in the <code class="path-inline">/install</code> directory.</p>
   <p>You just have to build your Python package once by using:</p>
 
-  <CodeBlock code={symlinkBuildCode} lang="bash" customHtml={symlinkBuildCustom} showLegend={true} />
+  <CodeBlock code={symlinkBuildCode} lang="ROS2" customHtml={symlinkBuildCustom} showLegend={true} />
   <p><strong>NOTE: always make sure you build packages in the workspace directory</strong><br />(i.e. <strong><code class="path-inline">~/<span class="ph-dir">[directory_to_workspace]</span>/<span class="ph-generic">[workspace_name]</span></code></strong>).</p>
 
   <p>Then source your workspace:</p>
-  <CodeBlock code="source install/setup.bash" lang="bash" />
+  <CodeBlock code="source install/setup.bash" lang="ROS2" />
 
-  <CodeBlock code={runStandardRosCode} lang="bash" customHtml={runStandardRosCustom} showLegend={true} />
+  <CodeBlock code={runStandardRosCode} lang="ROS2" customHtml={runStandardRosCustom} showLegend={true} />
   <p>You can then execute the node as usual, but if you edit the node, you don't need to build and source it again.</p>
 
   <h3 class="subsection-heading">3.5 Interrupt Spinning Nodes</h3>
@@ -400,20 +400,20 @@ find_package([package_name])`;
 
   <h3 class="subsection-heading">3.5.1 View Running Nodes Via Terminal</h3>
   <p>You can view the nodes currently running by using:</p>
-  <CodeBlock code={nodeListCode} lang="bash" />
+  <CodeBlock code={nodeListCode} lang="ROS2" />
 
   <h3 class="subsection-heading">3.5.2 View Running Nodes Graphically Using RQt</h3>
   <p>You can view the nodes currently running in a graph by using:</p>
-  <CodeBlock code={rqtGraphCode} lang="bash" />
+  <CodeBlock code={rqtGraphCode} lang="ROS2" />
   <p>Note: you may have to refresh the graph to see nodes that were executed after the graph was opened.</p>
 
   <h3 class="subsection-heading">3.5.3 Renaming (Remapping) Nodes at Runtime</h3>
   <p><strong>You cannot run two nodes with the same name at runtime.</strong></p>
   <p>To run multiple instances of a certain node, you must rename them (individually) when executing them using:</p>
 
-  <CodeBlock code={remapShortCode} lang="bash" customHtml={remapShortCustom} showLegend={true} />
+  <CodeBlock code={remapShortCode} lang="ROS2" customHtml={remapShortCustom} showLegend={true} />
   <div class="text-center" style="text-align: center; margin: 0.5rem 0;">or</div>
-  <CodeBlock code={remapLongCode} lang="bash" customHtml={remapLongCustom} showLegend={true} />
+  <CodeBlock code={remapLongCode} lang="ROS2" customHtml={remapLongCustom} showLegend={true} />
 
   <div class="param-list">
     <div class="param-item">
