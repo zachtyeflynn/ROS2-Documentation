@@ -405,7 +405,8 @@ pinocchio::computeAllTerms(<span class="ph-var">[pinocchio_model]</span>, <span 
 
   <div class="text-center" style="text-align: center; margin: 0.5rem 0;"><strong>or</strong></div>
 
-  <p>If you have several nodes which uses Eigen3, you can use the following block for concision:
+  <p>If you have several nodes which uses Eigen3, you can use the following block
+for concision:</p>
 
   <CodeBlock code={cmakeEigenExecutableMultiple} lang="cmake" customHtml={cmakeEigenExecutableMultipleCustom} showLegend={true} />
 
@@ -704,7 +705,7 @@ pinocchio::computeAllTerms(<span class="ph-var">[pinocchio_model]</span>, <span 
   <div class="param-list">
     <div class="param-item">
       <code class="param-name ph-var-inline">[std_vector_variable]</code>
-      <span class="param-desc">The <code class="path-inline">std::vector</code></strong>  variable used as a source or destination.</span>
+      <span class="param-desc">The <strong><code class="path-inline">std::vector</code></strong>  variable used as a source or destination.</span>
     </div>
     <div class="param-item">
       <code class="param-name ph-var-inline">[eigen_variable_vector]</code>
@@ -714,19 +715,19 @@ pinocchio::computeAllTerms(<span class="ph-var">[pinocchio_model]</span>, <span 
 
   <h4 class="subsection-heading">11.1.5.1 Eigen to std::vector</h4>
 
-  <p>The destination <code class="param-name ph-var-inline">[std_vector_variable]</code> must be pre-allocated to the correct size before calling <strong><code class="path-inline">std::copy</strong>.</p>
+  <p>The destination <code class="param-name ph-var-inline">[std_vector_variable]</code> must be pre-allocated to the correct size before calling <strong><code class="path-inline">std::copy</code></strong>.</p>
 
   <CodeBlock code={cppStdCopyToVector} lang="cpp" customHtml={cppStdCopyToVectorCustom} showLegend={true} />
 
   <h4 class="subsection-heading">11.1.5.2 std::vector to Eigen</h4>
 
-  <p>The destination <code class="param-name ph-var-inline">[eigen_variable_vector]</code> must be pre-allocated to the correct size before calling <strong><code class="path-inline">std::copy</strong>.</p>
+  <p>The destination <code class="param-name ph-var-inline">[eigen_variable_vector]</code> must be pre-allocated to the correct size before calling <strong><code class="path-inline">std::copy</code></strong>.</p>
 
   <CodeBlock code={cppStdCopyFromVector} lang="cpp" customHtml={cppStdCopyFromVectorCustom} showLegend={true} />
 
   <h4 class="subsection-heading">11.1.5.3 Inline Vector Assignment via Range Constructor</h4>
 
-  <p>Alternatively, you can overwrite a target <code class="param-name ph-var-inline">[std_vector_variable]</code> on a single line by re-initializing it with the <strong><code class="path-inline">std::vector</strong> range constructor. This handles allocation and data population in one move, though it creates a temporary container during processing.</p>
+  <p>Alternatively, you can overwrite a target <code class="param-name ph-var-inline">[std_vector_variable]</code> on a single line by re-initializing it with the <strong><code class="path-inline">std::vector</code></strong> range constructor. This handles allocation and data population in one move, though it creates a temporary container during processing.</p>
 
   <CodeBlock code={cppStdVectorConstructorFromEigen} lang="cpp" customHtml={cppStdVectorConstructorFromEigenCustom} showLegend={true} />
 
@@ -742,11 +743,11 @@ pinocchio::computeAllTerms(<span class="ph-var">[pinocchio_model]</span>, <span 
 
   <h3 class="subsection-heading">11.2.1 Including Pinocchio in C++ Packages</h3>
 
-  <p>Include the following within the <strong><code class="path-inline">CMakeLists.txt</code></strong> of the pacakge in which you wish to use Pinocchio:
+  <p>Include the following within the <strong><code class="path-inline">CMakeLists.txt</code></strong> of the pacakge in which you wish to use Pinocchio:</p>
 
   <CodeBlock code={cmakePinocchioInclude} lang="cmake"/>
 
-  <p> Don't forget to include it within the dependencies of your node executables.
+  <p> Don't forget to include it within the dependencies of your node executables.</p>
 
   <CodeBlock code={cmakePinocchioExecutable} lang="cmake" customHtml={cmakePinocchioExecutableCustom} showLegend={true} />
 
